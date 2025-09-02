@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>夜の囁き — 旧ウェブホラー</title>
+  <meta name="description" content="90年代〜2000年代風の日本語ホラーサイト。都市伝説、短編、客簿（ローカル保存）などを一つのHTMLで再現。" />
+  <style>
+    /* Retro horror 90s/2000s style */
+    :root{--bg:#050206;--panel:rgba(20,16,20,0.85);--muted:#bdb0c2;--accent:#ff6b6b;--ghost:#9fa0ff}
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family: 'MS PGothic', 'Yu Gothic', 'ヒラギノ角ゴ ProN','游ゴシック', serif;background:radial-gradient(circle at 20% 20%, #0b0710 0%, #000 60%), url('') ;color:#efe9f4}
+
+    /* noise layer */
+    .noise{pointer-events:none;position:fixed;inset:0;z-index:9999;background-image:radial-gradient(rgba(255,255,255,0.02) 1px, transparent 1px);background-size:4px 4px;opacity:.08}
+
+    header{padding:18px;background:linear-gradient(180deg, rgba(0,0,0,0.6), transparent);border-bottom:2px solid rgba(255,255,255,0.04);display:flex;align-items:center;gap:12px}
+    .brand h1{margin:0;font-size:24px;letter-spacing:2px;color:var(--ghost);text-shadow:0 0 12px rgba(159,160,255,0.12)}
+    .brand p{margin:0;font-size:12px;color:var(--muted)}
+
+    nav{margin-left:auto}
+    nav a{color:var(--muted);text-decoration:none;margin:0 8px;padding:6px 10px;border:1px solid rgba(255,255,255,0.02);border-radius:6px}
+    nav a:hover{color:var(--accent);box-shadow:0 0 10px rgba(255,107,107,0.12)}
+
+    .wrap{max-width:1000px;margin:26px auto;padding:12px}
+    .grid{display:grid;grid-template-columns:1fr 300px;gap:18px}
+    @media(max-width:900px){.grid{grid-template-columns:1fr}}
+
+    .panel{background:var(--panel);padding:16px;border-radius:10px;border:1px solid rgba(255,255,255,0.03)}
+    h2{color:var(--ghost);margin-top:0}
+    p{color:#eee;line-height:1.6}
+
+    /* retro title effect */
+    .title-glitch{font-family: 'Impact', 'Arial Black', sans-serif;font-size:32px;display:inline-block;position:relative}
+    .glitch-layer{position:absolute;left:0;top:0}
+
+    /* flicker */
+    @keyframes flicker{0%{opacity:1}50%{opacity:.85}100%{opacity:1}}
+    .flicker{animation:flicker 3s infinite}
+
+    /* visitor counter and guestbook */
+    .counter{font-weight:bold;color:var(--accent);font-size:20px}
+    .guestbook-list{max-height:250px;overflow:auto;padding:6px;border-radius:6px;border:1px dashed rgba(255,255,255,0.03);background:rgba(0,0,0,0.2)}
+    .guest{padding:8px;border-bottom:1px solid rgba(255,255,255,0.02);font-size:14px}
+
+    /* spooky SVG */
+    .spook{width:100%;height:auto;display:block;margin:12px 0}
+
+    /* scary mode */
+    .scary body.scary-bg{background:linear-gradient(180deg,#160014,#000)}
+    .btn{background:transparent;border:1px solid rgba(255,255,255,0.04);padding:8px 10px;border-radius:6px;color:var(--muted);cursor:pointer}
+    .btn:hover{color:var(--accent)}
+
+    footer{text-align:center;color:var(--muted);margin:18px 0;font-size:13px}
+
+    /* vintage marquee effect */
+    .marquee{overflow:hidden;white-space:nowrap}
+    .marquee p{display:inline-block;padding-left:100%;animation:marq 18s linear infinite}
+    @keyframes marq{0%{transform:translateX(0)}100%{transform:translateX(-100%)}}
+
+    /* small screen tweaks */
+    @media(max-width:500px){header{padding:12px}.brand h1{font-size:20px}}
+  </style>
+</head>
+<body>
+  <div class="noise"></div>
+  <header class="wrap">
+    <div class="brand">
+      <div class="title-glitch">
+        <span class="glitch-layer" style="color:#fff;mix-blend-mode:screen">夜の囁き</span>
+        <span class="glitch-layer" style="color:#ff6b6b;transform:translate(2px, -1px);opacity:.8">夜の囁き</span>
+        <span class="glitch-layer" style="color:#9fa0ff;transform:translate(-2px, 1px);opacity:.6">夜の囁き</span>
+      </div>
+      <p>1998〜2004風の旧ウェブホラー — 都市伝説と短編集</p>
+    </div>
+    <nav>
+      <a href="#top">トップ</a>
+      <a href="#stories">物語</a>
+      <a href="#gallery">ギャラリー</a>
+      <a href="#guestbook">客簿</a>
+    </nav>
+  </header>
+
+  <main class="wrap grid">
+    <section>
+      <article class="panel" id="top">
+        <h2 class="flicker">ようこそ — 閉ざされたページへ</h2>
+        <p>このサイトは90年代〜2000年代に流行した個人ホームページの様式を模したホラーサイトです。ディスプレイ越しに聞こえる囁き、消えかけの写真、そして読者の心に残る短い物語を集めました。心の準備ができたら続きをご覧ください。</p>
+
+        <div style="margin-top:12px">
+          <button class="btn" id="toggle-scary">恐怖モード切替</button>
+          <button class="btn" id="play-glitch">グリッチ表示</button>
+        </div>
+
+        <div style="margin-top:12px" class="marquee" aria-hidden="true"><p>注意：長時間の閲覧は推奨されません — 深夜に一人で見ないでください...</p></div>
+      </article>
+
+      <article class="panel" id="stories" style="margin-top:18px">
+        <h2>短編・都市伝説</h2>
+        <div class="panel" style="background:rgba(0,0,0,0.12);margin-bottom:12px">
+          <h3>便所の花子さん（改）</h3>
+          <p>「学校のトイレに入ると、誰もいないはずの個室のドアが軽く開く——」という古典的な導入から始まる話。ここでは、満月の夜だけ鳴る錆びた水道の音が鍵になる。</p>
+        </div>
+
+        <div class="panel" style="background:rgba(0,0,0,0.12);margin-bottom:12px">
+          <h3>赤い写り込み</h3>
+          <p>写真に小さな赤い点が写り込む。それは、見た人の夢に一度だけ現れる—ただし、その夢は翌朝には忘れられている。</p>
+        </div>
+
+        <div class="panel" style="background:rgba(0,0,0,0.12);margin-bottom:12px">
+          <h3>階段の最後の段</h3>
+          <p>古いアパートの最後の段には、必ず誰かの影が残る。踏み外すような冷たい空気が通り抜けるとき、その影はほんの少しだけ顔を上げるという。</p>
+        </div>
+      </article>
+
+      <article class="panel" id="gallery" style="margin-top:18px">
+        <h2>ギャラリー — 古い写真風のSVG</h2>
+        <svg class="spook" viewBox="0 0 900 200" role="img" aria-label="古い家のシルエット">
+          <rect x="0" y="60" width="900" height="120" fill="none" stroke="#cfc9d8" stroke-width="1" opacity=".08"/>
+          <polygon points="60,140 140,60 220,140" fill="none" stroke="#efe9f4" stroke-width="2" opacity=".6"/>
+          <rect x="260" y="100" width="120" height="60" fill="none" stroke="#efe9f4" stroke-width="2" opacity=".5"/>
+          <circle cx="740" cy="90" r="18" fill="none" stroke="#ff6b6b" stroke-width="1.6" opacity=".6"/>
+        </svg>
+        <p>写真は薄く、ノイズが乗っているように見えるはずです。想像で補ってください。</p>
+      </article>
+    </section>
+
+    <aside class="aside">
+      <div class="panel">
+        <h3>訪問者数</h3>
+        <div>あなたはこのページを訪れた回数： <span class="counter" id="visits">--</span></div>
+      </div>
+
+      <div class="panel" style="margin-top:12px" id="guestbook">
+        <h3>客簿（ローカル保存）</h3>
+        <form id="guest-form">
+          <label for="name">名前（ニックネーム可）</label><br>
+          <input id="name" name="name" style="width:100%;padding:8px;margin-top:6px;border-radius:6px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:#fff" required>
+          <label for="msg" style="margin-top:8px;display:block">一言</label>
+          <textarea id="msg" name="msg" rows="3" style="width:100%;padding:8px;border-radius:6px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:#fff" required></textarea>
+          <div style="display:flex;gap:8px;margin-top:8px">
+            <button class="btn" type="submit">書き込む</button>
+            <button class="btn" type="button" id="clear-guest">消去</button>
+          </div>
+        </form>
+        <div class="guestbook-list" id="guest-list" aria-live="polite" style="margin-top:10px">まだ誰も書き込んでいません。</div>
+      </div>
+
+      <div class="panel" style="margin-top:12px">
+        <h4>注意</h4>
+        <p>これはフィクションです。心臓の弱い方や夜遅くの閲覧が不安な方は閲覧をお控えください。</p>
+      </div>
+    </aside>
+  </main>
+
+  <footer>
+    <p>© 古いウェブの怪談 — 90s/2000s リバイバル</p>
+  </footer>
+
+  <script>
+    // 訪問カウント（localStorage）
+    const visits = Number(localStorage.getItem('horror_visits') || 0) + 1;
+    localStorage.setItem('horror_visits', visits);
+    document.getElementById('visits').textContent = visits;
+
+    // 客簿機能（localStorage）
+    const form = document.getElementById('guest-form');
+    const list = document.getElementById('guest-list');
+    const STORAGE_KEY = 'horror_guestbook_v1';
+
+    function renderGuestbook(){
+      const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      if(!data.length){list.innerHTML = '<em>まだ誰も書き込んでいません。</em>';return}
+      list.innerHTML = '';
+      data.slice().reverse().forEach(entry=>{
+        const el = document.createElement('div');el.className='guest';
+        const time = new Date(entry.t).toLocaleString();
+        el.innerHTML = `<strong>${escapeHtml(entry.n)}</strong> <span style="color:rgba(255,255,255,0.6);font-size:12px">${time}</span><div style="margin-top:6px">${escapeHtml(entry.m)}</div>`;
+        list.appendChild(el);
+      });
+    }
+
+    function escapeHtml(s){return String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":"&#39;"}[c]))}
+
+    form.addEventListener('submit', e=>{
+      e.preventDefault();
+      const name = form.name.value.trim() || '名無し';
+      const msg = form.msg.value.trim();
+      if(!msg) return;
+      const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      data.push({n:name,m:msg,t:Date.now()});
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      form.reset();
+      renderGuestbook();
+    });
+
+    document.getElementById('clear-guest').addEventListener('click', ()=>{
+      if(confirm('本当に客簿を消去しますか？（ローカルデータ）')){
+        localStorage.removeItem(STORAGE_KEY);renderGuestbook();
+      }
+    });
+
+    renderGuestbook();
+
+    // 恐怖モードとグリッチ
+    const body = document.body;
+    document.getElementById('toggle-scary').addEventListener('click', ()=>{
+      body.classList.toggle('scary');
+      alert('恐怖モードを切替えました。音はありませんが、雰囲気が変わります。');
+    });
+
+    document.getElementById('play-glitch').addEventListener('click', ()=>{
+      // 一時的にグリッチテキストを表示
+      const g = document.createElement('div');
+      g.style.position='fixed';g.style.inset='30% 10%';g.style.padding='20px';g.style.background='rgba(0,0,0,0.9)';g.style.zIndex=99999;g.style.border='2px solid #550000';g.style.borderRadius='12px';
+      g.innerHTML = '<pre style="color:#ff6b6b;font-size:18px">...0110010 0101 1100 ...\nスクリーン越しの囁きが、今、あなたに届いています...</pre>';
+      document.body.appendChild(g);
+      setTimeout(()=>{g.remove()},3600);
+    });
+
+    // 小さなグリッチアニメ（タイトル）
+    setInterval(()=>{
+      document.querySelectorAll('.glitch-layer').forEach((el,i)=>{
+        el.style.transform = `translate(${(Math.random()-0.5)*6}px, ${(Math.random()-0.5)*4}px)`;
+        el.style.opacity = 0.6 + Math.random()*0.4;
+      })
+    },800);
+
+  </script>
+</body>
+</html>
